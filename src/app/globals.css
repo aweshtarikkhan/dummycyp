@@ -1,0 +1,106 @@
+@import "tailwindcss";
+
+@theme inline {
+  /* ── CYP Brand colours (matched from logo) ─────────────────────────── */
+  /* Blue  — "CHECK" text in logo  ≈ #3B7EC8                              */
+  --color-brand-950: #0d2a4a;
+  --color-brand-900: #113360;
+  --color-brand-800: #174d8a;
+  --color-brand-700: #2062ae;   /* primary CTA blue                       */
+  --color-brand-600: #3B7EC8;   /* logo blue                              */
+  --color-brand-500: #5294d4;
+  --color-brand-400: #74aee0;
+  --color-brand-200: #bcd6f2;
+  --color-brand-100: #daeaf9;
+  --color-brand-50:  #edf5fd;
+
+  /* Orange — "YOURPREMIUM" text in logo ≈ #C96A1E                        */
+  --color-accent-700: #8b4612;
+  --color-accent-600: #a85318;
+  --color-accent-500: #C96A1E;  /* logo orange  — primary accent          */
+  --color-accent-400: #d97f35;
+  --color-accent-300: #e8984f;
+  --color-accent-100: #fce9d4;
+  --color-accent-50:  #fef4ea;
+
+  /* Semantic colours */
+  --color-success-700: #15803d;
+  --color-success-600: #16a34a;
+  --color-success-100: #dcfce7;
+  --color-success-50:  #f0fdf4;
+
+  --color-danger-600:  #dc2626;
+  --color-danger-100:  #fee2e2;
+
+  /* Neutrals */
+  --color-neutral-900: #111827;
+  --color-neutral-800: #1f2937;
+  --color-neutral-700: #374151;
+  --color-neutral-600: #4b5563;
+  --color-neutral-500: #6b7280;
+  --color-neutral-400: #9ca3af;
+  --color-neutral-300: #d1d5db;
+  --color-neutral-200: #e5e7eb;
+  --color-neutral-100: #f3f4f6;
+  --color-neutral-50:  #f9fafb;
+
+  /* Typography */
+  --font-sans:    var(--font-inter);
+  --font-display: var(--font-plus-jakarta);
+
+  /* Shadows */
+  --shadow-card:      0 1px 3px 0 rgb(0 0 0 / 0.08), 0 1px 2px -1px rgb(0 0 0 / 0.06);
+  --shadow-card-hover:0 4px 12px 0 rgb(0 0 0 / 0.12), 0 2px 6px -2px rgb(0 0 0 / 0.08);
+  --shadow-sticky:    0 2px 8px 0 rgb(0 0 0 / 0.1);
+  --shadow-lg:        0 10px 25px -5px rgb(0 0 0 / 0.15);
+
+  /* Radii */
+  --radius-card: 0.75rem;
+  --radius-btn:  0.5rem;
+}
+
+:root {
+  --background: #ffffff;
+  --foreground: #111827;
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-sans, Arial, sans-serif);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* ── Skip link ─────────────────────────────────────────────────────────── */
+.skip-link {
+  position: absolute; top: -9999px; left: 0; z-index: 9999;
+  padding: 0.5rem 1rem; background: #2062ae; color: #fff; font-size: 0.875rem;
+}
+.skip-link:focus { top: 0; }
+
+/* ── Insurer logo marquee (CSS-only, respects reduced-motion) ─────────── */
+@keyframes marquee {
+  from { transform: translateX(0); }
+  to   { transform: translateX(-50%); }
+}
+.animate-marquee { animation: marquee 30s linear infinite; }
+@media (prefers-reduced-motion: reduce) { .animate-marquee { animation: none; } }
+
+/* ── Focus ring ────────────────────────────────────────────────────────── */
+*:focus-visible {
+  outline: 2px solid #3B7EC8;
+  outline-offset: 2px;
+}
+
+/* ── Hide scrollbar but keep scroll ───────────────────────────────────── */
+.scrollbar-hide::-webkit-scrollbar { display: none; }
+.scrollbar-hide { -ms-overflow-style: none; scrollbar-width: none; }
+
+/* ── Gradient text helper ─────────────────────────────────────────────── */
+.gradient-text {
+  background: linear-gradient(135deg, #2062ae 0%, #C96A1E 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
